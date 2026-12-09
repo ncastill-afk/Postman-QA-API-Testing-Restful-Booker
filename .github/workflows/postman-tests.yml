@@ -29,7 +29,7 @@ jobs:
       - name: Ejecutar pruebas de API
         run: |
           newman run "1 Collections/QA API Testing - Restful Booker.postman_collection.json" \
-            -e "2 Environment/New_Environment.postman_environment.json" \
+            -e "2 Environments/New_Environment.postman_environment.json" \
             -r cli,htmlextra \
             --reporter-htmlextra-export "4 Reporte/Reporte_API.html"
 
