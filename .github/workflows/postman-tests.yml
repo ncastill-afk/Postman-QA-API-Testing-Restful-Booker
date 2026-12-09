@@ -1,0 +1,42 @@
+
+name: Postman API Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar Newman y reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Ejecutar pruebas de API
+        run: |
+          newman run "1 Collections/QA API Testing - Restful Booker.postman_collection.json" \
+            -e "2 Environment/New_Environment.postman_environment.json" \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export "4 Reporte/Reporte_API.html"
+
+      - name: Guardar reporte HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-postman-api
+          path: 4 Reporte/Reporte_API.html
+          if-no-files-found: warn
