@@ -24,7 +24,10 @@ Se busca validar el funcionamiento de los diferentes endpoints, verificar códig
 
 ```text
 QA-API-Testing-Restful-Booker/
-│
+││
+├── .github
+│   └── workflows
+│       └── postman-tests.yml
 ├── 1 Collections/
 │   └── QA API Testing - Restful Booker.postman_collection.json
 │
@@ -41,7 +44,7 @@ QA-API-Testing-Restful-Booker/
 │   ├── 4 Patch
 │   │   └── Patch.docx
 │   └── 5 Delete
-│   │   └── Delete.docx
+│      └── Delete.docx
 │
 ├── 4 Reporte/
 │   ├── Reporte QA API - Restful Booker.xlsx
@@ -111,6 +114,28 @@ newman run "1 Collections/QA API Testing - Restful Booker.postman_collection.jso
 
 El reporte HTML contiene información detallada sobre la ejecución, tiempos de respuesta, aserciones aprobadas y fallidas.
 
+## 5. Integración Continua (CI/CD)
+
+Se implementó un workflow de GitHub Actions para ejecutar automáticamente las pruebas de API mediante Newman.
+
+**Archivo de configuración:**
+
+`.github/workflows/postman-tests.yml`
+
+**Ejecución automática:**
+- Al realizar un push a la rama `main`.
+- Al crear o actualizar un Pull Request hacia `main`.
+- Ejecución manual mediante `workflow_dispatch`.
+
+**Proceso automatizado:**
+1. Descarga del repositorio.
+2. Configuración de Node.js.
+3. Instalación de Newman y HTML Extra Reporter.
+4. Ejecución de la colección Postman.
+5. Generación y almacenamiento del reporte HTML como Artifact.
+
+**Reporte:** Disponible para descargar desde GitHub Actions, incluso cuando alguna aserción falla.
+
 ## Resultados de ejecución
 
 En la última ejecución con Newman se obtuvieron los siguientes resultados:
@@ -122,11 +147,26 @@ En la última ejecución con Newman se obtuvieron los siguientes resultados:
 | Aserciones ejecutadas | 41 |
 | Aserciones fallidas | 1 |
 
-### Hallazgo identificado
+### Hallazgo identificado: Error HTTP 500
 
-Durante la ejecución se mantuvo una validación para detectar posibles respuestas HTTP 500 (Internal Server Error).
+**Caso de prueba:** POST - Create Booking Incomplete
 
-Este resultado se conserva como un hallazgo de QA pendiente de investigación. No se considera un defecto confirmado hasta realizar un análisis adicional.
+**Objetivo:** Verificar el comportamiento de la API al enviar una solicitud de creación de reserva con información incompleta.
+
+**Resultado esperado:** La API debería responder con un código de validación controlado (por ejemplo, 400 o 422), según el contrato esperado.
+
+**Resultado obtenido:**
+- Código HTTP: `500 Internal Server Error`.
+- Mensaje: `Internal Server Error`.
+- La aserción automatizada detectó el comportamiento inesperado.
+
+**Estado:** Hallazgo detectado, pendiente de investigación.
+
+**Impacto:** La API devuelve un error interno del servidor ante datos incompletos, en lugar de gestionar la solicitud mediante una respuesta de validación controlada.
+
+**Evidencia:** Reporte HTML generado mediante Newman y GitHub Actions.
+
+**Observación QA:** Se mantiene la aserción automatizada para monitorear este comportamiento en futuras ejecuciones.
 
 ## Evidencias y reportes
 
