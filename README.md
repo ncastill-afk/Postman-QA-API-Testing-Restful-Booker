@@ -1,4 +1,5 @@
 # QA API Testing - Restful Booker
+[![Postman API Tests](https://github.com/ncastill-afk/Postman-QA-API-Testing-Restful-Booker/actions/workflows/postman-tests.yml/badge.svg)](https://github.com/ncastill-afk/Postman-QA-API-Testing-Restful-Booker/actions/workflows/postman-tests.yml)
 
 ## Descripción del proyecto
 
